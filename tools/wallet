@@ -1,0 +1,16 @@
+#!/bin/bash
+# Demos Hardware Wallet CLI launcher
+# Usage: ./wallet [options]
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Check if uv is available (preferred)
+if command -v uv &> /dev/null; then
+    exec uv run --with pyserial "$SCRIPT_DIR/wallet_cli.py" "$@"
+# Fall back to python3
+elif command -v python3 &> /dev/null; then
+    exec python3 "$SCRIPT_DIR/wallet_cli.py" "$@"
+else
+    echo "Error: Python 3 not found. Install Python 3 or uv."
+    exit 1
+fi

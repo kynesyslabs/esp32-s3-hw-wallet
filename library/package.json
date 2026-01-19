@@ -1,0 +1,21 @@
+{
+  "name": "demos-hw-wallet-lib",
+  "version": "0.1.0",
+  "description": "TypeScript library for interacting with Demos Hardware Wallet",
+  "type": "module",
+  "scripts": {
+    "type-check": "tsc --noEmit",
+    "build": "tsc",
+    "example": "tsc && node dist/examples/basic-usage.js",
+    "example:sdk": "tsc && node dist/examples/sdk-integration.js"
+  },
+  "dependencies": {
+    "serialport": "^12.0.0",
+    "@noble/hashes": "^1.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.7.0"
+  }
+}
